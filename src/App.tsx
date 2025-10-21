@@ -4,8 +4,42 @@ import HashLink from './components/HashLink.tsx';
 import ScrollToTop from './components/ScrollToTop.tsx';
 import './App.css';
 
+// Componente para definir os filtros SVG de simulação de daltonismo
+const DaltonismFilters = () => (
+    // Escondido, mas no DOM para o CSS poder referenciar
+    <svg style={{ position: 'absolute', width: 0, height: 0 }}>
+        <defs>
+            {/* Protanopia (Vermelho-Verde Grave) */}
+            <filter id="protanopia-filter">
+                <feColorMatrix type="matrix" values="0.567, 0.433, 0, 0, 0 
+                                                  0.558, 0.442, 0, 0, 0 
+                                                  0, 0.242, 0.758, 0, 0 
+                                                  0, 0, 0, 1, 0" />
+            </filter>
+            
+            {/* Deuteranopia (Vermelho-Verde Comum) */}
+            <filter id="deuteranopia-filter">
+                <feColorMatrix type="matrix" values="0.625, 0.375, 0, 0, 0 
+                                                  0.7, 0.3, 0, 0, 0 
+                                                  0, 0.3, 0.7, 0, 0 
+                                                  0, 0, 0, 1, 0" />
+            </filter>
+            
+            {/* Tritanopia (Azul-Amarelo) */}
+            <filter id="tritanopia-filter">
+                <feColorMatrix type="matrix" values="0.95, 0.05, 0, 0, 0 
+                                                  0, 0.433, 0.567, 0, 0 
+                                                  0, 0.475, 0.525, 0, 0 
+                                                  0, 0, 0, 1, 0" />
+            </filter>
+        </defs>
+    </svg>
+);
+
 function App() {
   // --- ESTADOS (A "MEMÓRIA" DO NOSSO COMPONENTE) ---
+  
+
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isAccessibilityPanelOpen, setAccessibilityPanelOpen] = useState(false);
   const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'auto');
@@ -65,6 +99,9 @@ function App() {
 
   return (
     <>
+
+    <DaltonismFilters />
+
       <ScrollToTop />
       <div id="page-wrapper" className={`bg-brand-cream dark:bg-brand-dark text-brand-dark dark:text-gray-300 transition duration-300 ${isReadingMode ? 'reading-mode' : ''}`}>
         
@@ -163,4 +200,5 @@ function App() {
 }
 
 export default App;
+
 

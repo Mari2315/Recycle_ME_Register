@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useLocation, Link } from 'react-router-dom'; // Importamos useLocation e Link
 import Swiper from 'swiper';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
+import RecyclingGuideAccessible from '../components/RecyclingGuideAccessible';
 
 function HomePage() {
   const location = useLocation();
@@ -196,6 +197,10 @@ function HomePage() {
           </div>
         </div>
       </section>
+
+      
+<RecyclingGuideAccessible />
+
 
       <section id="sobre-nos" className="bg-white dark:bg-gray-900 py-20 dark:border-t dark:border-gray-700">
         <div className="container mx-auto px-6">

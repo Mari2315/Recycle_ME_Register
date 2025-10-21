@@ -151,3 +151,15 @@ body {
   background-image:url("https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=2070&auto=format&fit=crop");
 
 }
+
+.filter-protanopia {
+  filter: url('#protanopia-filter'); 
+}
+
+.filter-deuteranopia {
+  filter: url('#deuteranopia-filter'); 
+}
+
+.filter-tritanopia {
+  filter: url('#tritanopia-filter'); 
+}
